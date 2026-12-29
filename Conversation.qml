@@ -364,7 +364,9 @@ ListView {
     readonly property var attached: sig !== "" && root.files[mid] ? root.files[mid] : []
     // The call and its summary share one bubble, including while the summary is pending.
     readonly property var call: attached.find(function(file) { return file.kind === "call" }) || null
-    readonly property real room: Math.floor(width * 0.86)
+    // A table takes all but the place of the reaction button.
+    readonly property real room: html.indexOf("<table ") >= 0 ? Math.max(Math.floor(width * 0.86), Math.floor(width - Style.space(38)))
+      : Math.floor(width * 0.86)
     readonly property color fill: dot ? root.dotFill : Commons.Color.accent
     readonly property color ink: dot ? Commons.Color.popups.text : Commons.Color.popups.background
     width: ListView.view.width
@@ -612,9 +614,12 @@ ListView {
         // Markup.render escapes the Dot’s text and writes every tag itself.
         textFormat: TextEdit.RichText
         // A RichText leaves out linkColor: links take the ink here. Bold is
-        // semibold, lighter beside the regular text.
+        // semibold, lighter beside the regular text. A table has a thin
+        // border, and smaller text to fit its columns.
         text: entry.html.replace(/<a href=/g, '<a style="color:' + entry.ink + '" href=')
           .replace(/<b>/g, '<span style="font-weight:600">').replace(/<\/b>/g, "</span>")
+          .replace(/<table /g, '<table border="1" bordercolor="' + Util.mix(entry.fill, entry.ink, 0.25) + '" ')
+          .replace(/<td /g, '<td style="font-size:' + Style.font.bodySmall + 'px" ')
         color: entry.ink
         font.family: root.textFamily
         font.pixelSize: Style.font.subtitle

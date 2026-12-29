@@ -9,6 +9,7 @@ Notable changes to Dot Companion. The version follows
 - On a light theme, messages fade gently and over a shorter distance as they scroll behind the Dot, rather than to black.
 - The call button sits closer to the panel’s corner, in a pale round that stays visible.
 - Messages that arrive while the computer sleeps are no longer announced when it wakes. They are in the conversation.
+- Tables in the Dot’s messages are drawn as tables, rather than as rows of bars.
 
 ## 1.3.0 — 2026-12-20
 

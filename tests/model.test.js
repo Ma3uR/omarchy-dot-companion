@@ -31,6 +31,17 @@ assert.strictEqual(Markup.render("Hi\n\n- *one*\n- two\n\n1. a\nEnd", true),
   + '<ul style="margin-top:8px;margin-bottom:0;margin-left:-20px"><li style="margin-top:0px"><i>one</i></li><li style="margin-top:4px">two</li></ul>'
   + '<ol style="margin-top:8px;margin-bottom:0;margin-left:-20px"><li style="margin-top:0px">a</li></ol>'
   + '<p style="margin-top:8px;margin-bottom:0">End</p>')
+const table = "Hi\n| A | *B* |\n|---|--:|\n| <i> | [x|y](https://a.test/) |\n| *a | b* | extra |\n| c\\|d |\nEnd"
+assert.strictEqual(Markup.render(table, true),
+  '<p style="margin-top:0px;margin-bottom:0">Hi</p><table cellspacing="0" cellpadding="3" style="margin-top:8px;margin-bottom:0;border-collapse:collapse">'
+  + '<tr><td align="left"><b>A</b></td><td align="right"><b><i>B</i></b></td></tr>'
+  + '<tr><td align="left">&lt;i&gt;</td><td align="right"><a href="https://a.test/">x|y</a></td></tr>'
+  + '<tr><td align="left">*a</td><td align="right">b*</td></tr>'
+  + '<tr><td align="left">c|d</td><td align="right"></td></tr></table>'
+  + '<p style="margin-top:8px;margin-bottom:0">End</p>')
+assert.strictEqual(Markup.render("| A | B |\n|---|---|\n| 1 | **2** |\nEnd"), "A · B<br>1 · <b>2</b><br>End")
+assert.strictEqual(Markup.render("a | b\nc | d"), "a | b<br>c | d")
+assert.strictEqual(Markup.render("\u0004x\u0003", true), '<p style="margin-top:0px;margin-bottom:0">�x�</p>')
 assert.strictEqual(Markup.render("<p>x</p>", true), '<p style="margin-top:0px;margin-bottom:0">&lt;p&gt;x&lt;/p&gt;</p>')
 assert.strictEqual(Markup.link("https://a.test/?a=1&amp;b=2"), "https://a.test/?a=1&b=2")
 assert.strictEqual(Markup.link("file:///etc/passwd"), "")

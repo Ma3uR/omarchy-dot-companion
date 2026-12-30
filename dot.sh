@@ -512,7 +512,7 @@ case ${1:-} in
     find_room
     [[ $dot =~ $id_pattern && ( -z ${2:-} || $room == "$2" ) ]] || exit 1
     # Only the signalling helper sees the session, never the browser.
-    browser=$(command -v chromium || command -v brave) || exit 6
+    browser=$(command -v chromium || command -v brave || command -v google-chrome-stable) || exit 6
     node=$(command -v node) || exit 6
     exec "$node" "$(dirname -- "$0")/voice.mjs" "$dot" "$browser" 3<<<"$headers"
     ;;

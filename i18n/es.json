@@ -21,7 +21,7 @@
   "callFailed": "Llamada fallida o interrumpida.",
   "callMic": "Comprueba el acceso al micrófono e inténtalo de nuevo.",
   "callBusy": "Termina el dictado antes de llamar.",
-  "callRequires": "Las llamadas requieren Node.js y Chromium o Brave.",
+  "callRequires": "Las llamadas requieren Node.js y Chromium, Brave o Google Chrome.",
   "call": "Llamada · %1",
   "paused": "En pausa",
   "settings": "Ajustes",

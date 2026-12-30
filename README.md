@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/65e1c183-fe5a-43c9-8a71-4d94aceae039
 - [Codex](https://developers.openai.com/codex/cli) signed in to that account
   with `codex login`. An API key alone won't work.
 - For live activity emoji, install Node.js 22 or newer and an emoji font.
-- For calls, install Node.js 22 or newer and Chromium or Brave.
+- For calls, install Node.js 22 or newer and Chromium, Brave or Google Chrome.
 - For dictation, set up dictation in Omarchy under
   **Setup → Defaults → Dictation**.
 
@@ -142,8 +142,8 @@ omarchy-shell pomartel.dot-companion refresh        # read the conversation agai
 
 ## Privacy
 
-Starting a call opens the default microphone. A separate headless Chromium
-or Brave process uses a local page and a temporary profile under
+Starting a call opens the default microphone. A separate headless Chromium,
+Brave or Google Chrome process uses a local page and a temporary profile under
 `$XDG_RUNTIME_DIR`. Node.js sets up the call with ChatGPT using the Codex
 session. The browser exchanges audio with OpenAI over WebRTC. Muting sends
 silence. Hanging up closes the browser and removes its temporary profile. The

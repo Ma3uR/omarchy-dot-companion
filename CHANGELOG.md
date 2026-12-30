@@ -10,6 +10,7 @@ Notable changes to Dot Companion. The version follows
 - The call button sits closer to the panel’s corner, in a pale round that stays visible.
 - Messages that arrive while the computer sleeps are no longer announced when it wakes. They are in the conversation.
 - Tables in the Dot’s messages are drawn as tables, rather than as rows of bars.
+- Calls work with Google Chrome when neither Chromium nor Brave is installed.
 
 ## 1.3.0 — 2026-12-20
 
